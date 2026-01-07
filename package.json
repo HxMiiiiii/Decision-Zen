@@ -1,0 +1,11 @@
+{
+  "name": "decision-zen-icons",
+  "version": "1.0.0",
+  "description": "生成 Decision Zen 插件图标",
+  "scripts": {
+    "generate-icons": "node generate_icons_simple.js"
+  },
+  "dependencies": {
+    "sharp": "^0.33.0"
+  }
+}

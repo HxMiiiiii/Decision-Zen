@@ -1,0 +1,465 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  min-height: 500px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: #001F3F;
+  color: #C0C0C0;
+  line-height: 1.6;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  padding: 32px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.view {
+  width: 100%;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.view.hidden {
+  display: none;
+}
+
+/* 设置按钮 */
+.settings-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background: rgba(192, 192, 192, 0.1);
+  border: 1px solid rgba(192, 192, 192, 0.2);
+  border-radius: 50%;
+  color: #C0C0C0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.settings-btn:hover {
+  background: rgba(192, 192, 192, 0.15);
+  border-color: rgba(192, 192, 192, 0.4);
+  transform: rotate(90deg);
+}
+
+.settings-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 300;
+  color: #C0C0C0;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: rgba(192, 192, 192, 0.6);
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 20px;
+  border: 3px solid rgba(192, 192, 192, 0.2);
+  border-top-color: #C0C0C0;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading p {
+  color: rgba(192, 192, 192, 0.7);
+  font-size: 14px;
+}
+
+.result {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.analysis-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: #C0C0C0;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.fire-score-section {
+  margin-bottom: 24px;
+}
+
+.fire-score {
+  margin-top: 12px;
+}
+
+.fire-score-value {
+  font-size: 32px;
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.fire-score-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(192, 192, 192, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fire-score-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease, background 0.3s ease;
+}
+
+.advisor-section {
+  margin-bottom: 24px;
+}
+
+.advisor-words {
+  font-size: 15px;
+  color: rgba(192, 192, 192, 0.9);
+  line-height: 1.8;
+  padding: 16px;
+  background: rgba(192, 192, 192, 0.05);
+  border-radius: 4px;
+  border-left: 2px solid rgba(192, 192, 192, 0.3);
+  font-style: italic;
+  text-align: center;
+}
+
+.recommendation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recommendation-item {
+  padding: 16px;
+  border-radius: 4px;
+  border-left: 3px solid;
+  background: rgba(192, 192, 192, 0.05);
+  transition: all 0.3s ease;
+}
+
+.recommendation-item:hover {
+  background: rgba(192, 192, 192, 0.08);
+  transform: translateX(4px);
+}
+
+.recommendation-item.yi {
+  border-left-color: #4CAF50;
+}
+
+.recommendation-item.ping {
+  border-left-color: #FFC107;
+}
+
+.recommendation-item.ji {
+  border-left-color: #F44336;
+}
+
+.recommendation-label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recommendation-label .emoji {
+  font-size: 18px;
+}
+
+.recommendation-text {
+  font-size: 13px;
+  color: rgba(192, 192, 192, 0.7);
+  line-height: 1.6;
+}
+
+.error {
+  text-align: center;
+  padding: 40px 20px;
+  color: rgba(244, 67, 54, 0.8);
+}
+
+.error p {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.retry-btn {
+  padding: 8px 20px;
+  background: rgba(192, 192, 192, 0.1);
+  border: 1px solid rgba(192, 192, 192, 0.3);
+  color: #C0C0C0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.retry-btn:hover {
+  background: rgba(192, 192, 192, 0.15);
+}
+
+.footer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(192, 192, 192, 0.2);
+}
+
+.analyze-btn {
+  width: 100%;
+  padding: 14px;
+  background: rgba(192, 192, 192, 0.1);
+  border: 1px solid rgba(192, 192, 192, 0.3);
+  color: #C0C0C0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.analyze-btn:hover {
+  background: rgba(192, 192, 192, 0.15);
+  transform: translateY(-1px);
+}
+
+.analyze-btn:active {
+  transform: translateY(0);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 无 API Key 提示 */
+.no-api-warning {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  border-radius: 4px;
+  margin-bottom: 24px;
+}
+
+.no-api-warning p {
+  color: rgba(255, 193, 7, 0.9);
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.warning-hint {
+  font-size: 13px !important;
+  color: rgba(192, 192, 192, 0.7) !important;
+  margin-bottom: 0 !important;
+}
+
+/* 设置界面 */
+.settings-content {
+  padding: 20px 0;
+}
+
+.settings-title {
+  font-size: 24px;
+  font-weight: 300;
+  color: #C0C0C0;
+  text-align: center;
+  margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+
+.settings-form {
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  color: rgba(192, 192, 192, 0.8);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(192, 192, 192, 0.05);
+  border: 1px solid rgba(192, 192, 192, 0.2);
+  border-radius: 4px;
+  color: #C0C0C0;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-input:focus,
+.form-select:focus {
+  background: rgba(192, 192, 192, 0.08);
+  border-color: rgba(192, 192, 192, 0.5);
+  box-shadow: 0 0 0 2px rgba(192, 192, 192, 0.1);
+}
+
+.form-input:focus {
+  border-color: #C0C0C0;
+  box-shadow: 0 0 0 2px rgba(192, 192, 192, 0.2), 
+              0 0 8px rgba(192, 192, 192, 0.1);
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23C0C0C0' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: rgba(192, 192, 192, 0.5);
+  margin-top: 6px;
+}
+
+/* 保存成功提示 */
+.save-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  border-radius: 4px;
+  color: #4CAF50;
+  font-size: 14px;
+  margin-bottom: 20px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* 设置操作按钮 */
+.settings-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.save-btn,
+.back-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid;
+}
+
+.save-btn {
+  background: rgba(192, 192, 192, 0.1);
+  border-color: rgba(192, 192, 192, 0.3);
+  color: #C0C0C0;
+}
+
+.save-btn:hover {
+  background: rgba(192, 192, 192, 0.15);
+  border-color: rgba(192, 192, 192, 0.5);
+  transform: translateY(-1px);
+}
+
+.back-btn {
+  background: transparent;
+  border-color: rgba(192, 192, 192, 0.2);
+  color: rgba(192, 192, 192, 0.7);
+}
+
+.back-btn:hover {
+  background: rgba(192, 192, 192, 0.05);
+  border-color: rgba(192, 192, 192, 0.3);
+  color: #C0C0C0;
+}

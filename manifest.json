@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Decision Zen",
+  "version": "1.0.0",
+  "description": "冷静决策助手 - 分析网页内容，提供理性决策建议",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
